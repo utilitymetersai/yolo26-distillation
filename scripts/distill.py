@@ -3,6 +3,7 @@ from ultralytics.cfg import DEFAULT_CFG
 from ultralytics.models.yolo.detect.train import DetectionTrainer
 from ultralytics import YOLO
 import torch.nn.functional as F
+from pathlib import Path
 
 class DistillationTrainer(DetectionTrainer):
     """
@@ -14,7 +15,7 @@ class DistillationTrainer(DetectionTrainer):
             overrides = {}
             
         # Extract teacher model path, default to yolov8l.pt if not provided
-        teacher_path = overrides.pop('teacher_weights', 'yolov8l.pt')
+        teacher_path = overrides.pop('teacher_weights', 'yolov26l.pt')
             
         super().__init__(cfg, overrides, _callbacks)
         
@@ -101,10 +102,12 @@ class DistillationTrainer(DetectionTrainer):
 
 if __name__ == "__main__":
     # Updated paths reflecting the locally generated dataset configuration
-    DATA_YAML = r"C:\Users\Igor_\OneDrive\Desktop\GitMeters\data\data.yaml"
-    STUDENT_MODEL = r"C:\Users\Igor_\OneDrive\Desktop\yolo_transf\yolo26n.pt"
-    TEACHER_MODEL = r"C:\Users\Igor_\OneDrive\Desktop\MD_YOLO_mixed_scor_ser_v1_2026\MD_YOLO_mixed_scor_ser_v1_2026.pt"
-    PROJECT_DIR = r"C:\Users\Igor_\OneDrive\Desktop\GitMeters\runs"
+    ROOT_DIR = Path(__file__).resolve().parent.parent
+
+    DATA_YAML = ROOT_DIR / "data" / "data.yaml"
+    STUDENT_MODEL =ROOT_DIR/"yolo26n.pt"
+    TEACHER_MODEL = ROOT_DIR /"MD_YOLO_mixed_scor_ser_v1_2026.pt"
+    PROJECT_DIR = ROOT_DIR /"runs"
     
     overrides = {
         'data': DATA_YAML,

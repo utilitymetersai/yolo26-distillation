@@ -61,8 +61,9 @@ def create_yolo_dataset(img_dir, label_dir, output_dir, split_ratio=(0.8, 0.1, 0
     print(f"Dataset preparation complete! Files saved to {output_dir}")
 
 if __name__ == "__main__":
-    RAW_IMAGES = r"G:\DS_mixed_scor_ser_labeled_v1_2026\Images"
-    RAW_LABELS = r"G:\DS_mixed_scor_ser_labeled_v1_2026\Labels_yolo"
-    PROJECT_DATASET_DIR = r"C:\Users\Igor_\OneDrive\Desktop\GitMeters\data"
+    ROOT_DIR = Path(__file__).resolve().parent.parent
+    RAW_IMAGES =ROOT_DIR /"Images"
+    RAW_LABELS = ROOT_DIR /"Labels_yolo"
+    PROJECT_DATASET_DIR = ROOT_DIR /"data"
     
     create_yolo_dataset(RAW_IMAGES, RAW_LABELS, PROJECT_DATASET_DIR)

@@ -36,8 +36,9 @@ def generate_yolo_yaml(classes_file_path, dataset_dir):
     print(f"Successfully generated config: {yaml_path}")
 
 if __name__ == "__main__":
+    ROOT_DIR = Path(__file__).resolve().parent.parent
     # Local paths for testing
-    CLASSES_FILE = r"G:\DS_mixed_scor_ser_labeled_v1_2026\classes.txt"
-    PROJECT_DATASET_DIR = r"C:\Users\Igor_\OneDrive\Desktop\GitMeters\data"
+    CLASSES_FILE = ROOT_DIR /"classes.txt"
+    PROJECT_DATASET_DIR = ROOT_DIR /"data"
     
     generate_yolo_yaml(CLASSES_FILE, PROJECT_DATASET_DIR)

@@ -42,7 +42,11 @@ def export_model(model_path, data_yaml_path, target_size=(640, 640)):
     print("\nExport pipeline finished!")
 
 if __name__ == "__main__":
-    TRAINED_MODEL_PATH = r"C:\Users\Igor_\OneDrive\Desktop\GitMeters\runs\train_distilled_yolo26-2\weights\best.pt"
-    DATA_YAML = r"C:\Users\Igor_\OneDrive\Desktop\GitMeters\data\data.yaml"
+
+    ROOT_DIR = Path(__file__).resolve().parent.parent
+
     
+    TRAINED_MODEL_PATH = ROOT_DIR/"weights"/"best.pt"
+    DATA_YAML = ROOT_DIR / "data" / "data.yaml"
+
     export_model(TRAINED_MODEL_PATH, DATA_YAML)
